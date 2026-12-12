@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steganography Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-mode="analyze"><span class="dot"></span>Analyzer</button>
+      <button class="tab" data-mode="decode"><span class="dot"></span>Decoder</button>
+      <button class="tab active" data-mode="encode"><span class="dot"></span>Encoder</button>
+    </nav>
+
+    <section class="panels">
+      <div class="panel-wrap">
+        <div class="panel drop" id="dropZone" tabindex="0" role="button" aria-label="Choose a PNG image">
+          <span id="dropHint">Click or drop an image</span>
+          <img id="imagePreview" alt="Selected image" hidden>
+          <input type="file" id="fileInput" accept="image/png" hidden>
+        </div>
+        <p class="caption">Image Input</p>
+      </div>
+
+      <div class="panel-wrap">
+        <div class="panel output" id="outputPanel">
+          <img id="imageOutput" alt="Encoded image" hidden>
+          <pre id="resultBox" class="result"></pre>
+        </div>
+        <p class="caption" id="outputCaption">Image Output</p>
+      </div>
+    </section>
+
+    <section id="textSection">
+      <div class="text-head">
+        <label for="messageBox" id="textLabel">Text box</label>
+        <button type="button" id="txtUploadBtn" class="link-btn">Upload .txt</button>
+        <input type="file" id="txtInput" accept=".txt,text/plain" hidden>
+      </div>
+      <textarea id="messageBox" placeholder="Type or upload your text..." rows="5"></textarea>
+    </section>
+
+    <div class="actions">
+      <button id="runBtn" class="primary">Encode</button>
+      <a id="downloadLink" class="secondary" hidden>Download PNG</a>
+    </div>
+    <p id="statusMsg" class="status" role="status"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="python_bundle.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
